@@ -1,7 +1,7 @@
 {
   "name": "chartmate-desktop",
   "productName": "ChartMate",
-  "version": "0.1.0",
+  "version": "0.3.1",
   "private": true,
   "description": "Local voice transcription and reviewed labour care tables",
   "author": "ChartMate Project",

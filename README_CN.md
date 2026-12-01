@@ -3,17 +3,24 @@
 这是 Windows 桌面应用源码工程，不是已经编译好的 EXE。
 原来的 Mac 工程和 APP 无需修改。不要用这个文件夹覆盖 Mac 版本。
 
+## 此版本更新（0.3.1）
+
+- 连续时间分段：时间句和随后所有内容保持在一起，直到下一个观察时间。
+- 两个入口：Manual Review 与 One-click Text to Table。
+- 日期输入固定为英文 YYYY-MM-DD。
+- Whisper medium.en + Qwen3 8B Q4_K_M；时间分段不调用语言模型。
+
 ## 支持范围
 
 - Windows 10 22H2 / Windows 11，Intel 或 AMD x64 电脑。
 - 不是 Windows ARM64 版，不支持 32 位系统。
 - 16 GB RAM 为建议配置；8 GB 可能较慢。Whisper 使用 CPU 版本；不承诺实时转写。
 - Ollama 使用随包分发的 Windows 原生运行时；GPU 能否加速取决于硬件与驱动，未在此交付环境验证。
-- 安装包包含运行程序，不包含 AI 模型；首次启动约下载 4 GB 模型，之后可以离线使用。
-- 建议目标电脑预留至少 15 GB 空间（包括应用运行时和模型）；首次下载前应用检查至少 7 GB 剩余空间。
+- 安装包包含运行程序，不包含 AI 模型；首次启动约下载 7 GB 模型，之后可以离线使用。
+- 建议目标电脑预留至少 15 GB 空间（包括应用运行时和模型）；首次下载前应用检查至少 12 GB 剩余空间。
 - 安装程序会申请管理员权限，以安装应用和所需的 Microsoft Visual C++ 运行库。普通使用不要求管理员权限。
 
-## 如果你只有目前的 M1 Mac
+## 如果你只有Mac
 
 不要在 Mac 上运行 `build-mac.sh` 来生成 Windows 安装包。这个工程包含 Windows EXE、DLL、Python 打包及进程管理，需要在 Windows 环境完成构建和测试。
 
@@ -79,7 +86,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-windows.
 安装程序：
 
 ```
-dist\ChartMate-Setup-0.1.0-win-x64.exe
+dist\ChartMate-Setup-0.3.1-win-x64.exe
 ```
 
 未安装的测试应用：
@@ -99,17 +106,17 @@ dist\win-unpacked\ChartMate.exe
 3. 确认 `.github/workflows/windows-build.yml` 也提交了。Mac Finder 默认可能不显示这个目录；可用 GitHub Desktop 提交解压后的整个工程，或在 Finder 按 Command+Shift+. 显示隐藏文件后核对。
 4. 在 GitHub 仓库打开 **Actions → Build ChartMate Windows → Run workflow**。
 5. 构建成功后，在运行页面的 **Artifacts** 下载 `ChartMate-Windows-x64`。
-6. 解压 Artifact，里面的 `ChartMate-Setup-0.1.0-win-x64.exe` 才是发给测试者的安装程序。
+6. 解压 Artifact，里面的 `ChartMate-Setup-0.3.1-win-x64.exe` 才是发给测试者的安装程序。
 
 本次交付没有创建你的 GitHub 仓库，也没有执行云端构建。Actions 的可用额度及费用以你的账号为准。无须上传任何录音、患者资料、模型文件或账号凭证；仓库仅需源码工程。
 
 ## 最终测试者的操作
 
-1. 运行 `ChartMate-Setup-0.1.0-win-x64.exe`，按向导安装；必要时允许微软运行库安装。
+1. 运行 `ChartMate-Setup-0.3.1-win-x64.exe`，按向导安装；必要时允许微软运行库安装。
 2. 从开始菜单或桌面启动 ChartMate。
 3. 点击 **Download Models & Start**，联网等待一次性模型下载。
 4. 点击 **Start Recording** → **Stop & Transcribe**。
-5. 核对转写，点击 **Extract with Local AI**，核对字段后添加到表格。
+5. 核对转写，点击 **Manual Review** 逐段检查，或点击 **One-click Text to Table** 自动分段并生成表格；自动结果仍需检查。
 6. 保存需要的音频、TXT、CSV 或 JSON。退出前导出，当前工作不会自动保存。
 
 麦克风不可用时，从应用 **Help → Microphone Permissions** 打开 Windows 设置，允许麦克风访问以及桌面应用访问。
@@ -126,7 +133,7 @@ dist\win-unpacked\ChartMate.exe
 
 交付环境是 Linux，没有 Windows 桌面。
 
-已通过：9 项 Node 测试、29 项 Python 测试；下载校验/续传、换行匹配、原文引用、动态端口相关逻辑；Python/JavaScript 语法检查。
+已通过：9 项 Node 测试、65 项 Python 测试（另有 1 项 Windows 专用测试在 Linux 跳过）；下载校验/续传、换行匹配、原文引用、动态端口相关逻辑；Python/JavaScript 语法检查。
 
 Windows Job Object 进程回收集成测试在本环境明确跳过，会在 Windows 构建时运行。还增加 Windows 运行时检查：EXE 架构、Whisper 启动、WebM/MP4 解码、Ollama 启动、冻结 Python 后端和本地接口权限。
 

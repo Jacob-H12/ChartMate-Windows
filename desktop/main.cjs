@@ -110,7 +110,7 @@ async function prepare(download=false){
     const speechOK=await validFile(speechPath,models.speech);const textOK=await hasTextModel();
     if((!speechOK||!textOK)&&!download){send({phase:'needs-download',heading:'One-time model setup',message:'Download the local models to get started. No accounts or API keys are needed.',detail:'Downloads can be retried after an interruption.'});return;}
     if(!speechOK||!textOK){
-      const st=await fsp.statfs(modelDir);if(st.bavail*st.bsize<models.minimumFreeBytes)throw Error('At least 7 GB of free disk space is required for setup.');
+      const st=await fsp.statfs(modelDir);if(st.bavail*st.bsize<models.minimumFreeBytes)throw Error('At least 12 GB of free disk space is required for setup.');
       if(!speechOK)await downloadModel(models.speech,speechPath,(done,total,message)=>send({phase:'downloading',heading:'Downloading speech model',message:message||'Whisper medium.en',percent:Math.round(100*done/total),detail:`${(done/1e9).toFixed(2)} / ${(total/1e9).toFixed(2)} GB`}),aborter.signal);
       if(!textOK)await pullText();
     }

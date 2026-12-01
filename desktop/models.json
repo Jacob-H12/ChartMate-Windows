@@ -6,6 +6,9 @@
     "sha256": "cc37e93478338ec7700281a7ac30a10128929eb8f427dda2e865faa8f6da4356",
     "bytes": 1533774781
   },
-  "text": {"name": "Qwen3 4B", "tag": "qwen3:4b"},
-  "minimumFreeBytes": 7000000000
+  "text": {
+    "name": "Qwen3 8B Q4_K_M",
+    "tag": "qwen3:8b-q4_K_M"
+  },
+  "minimumFreeBytes": 12000000000
 }

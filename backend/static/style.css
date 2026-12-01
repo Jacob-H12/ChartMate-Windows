@@ -4,3 +4,7 @@
 
 .printValue{display:none}@media print{td textarea{display:none}.printValue{display:block;white-space:pre-wrap;overflow-wrap:anywhere}tr{break-inside:avoid}thead th{min-width:0}}
 #printSheet{display:none}@media print{body>header,main{display:none!important}#printSheet{display:block;font:10px Arial;color:#111}.printPage{break-after:page}.printPage:last-child{break-after:auto}.printPage h1{font-size:20px;letter-spacing:0}.printPage p{font-size:10px;line-height:1.4}.printPage table{width:100%;table-layout:fixed;font-size:9px}.printPage th,.printPage td{padding:4px;white-space:pre-wrap;overflow-wrap:anywhere}.printPage thead th{background:#eee}.printPage tr{break-inside:avoid}}
+
+#segmentWorkspace{border:0;padding:0;min-width:0}.segmentCard{border:1px solid #b9cbc5;border-radius:12px;padding:20px;margin:20px 0}.segmentCard textarea{width:100%;min-height:140px}.segmentCard input[type=checkbox]{width:auto;margin-right:10px}.segmentCard table{width:100%}.segmentCard td{white-space:normal;min-width:140px}.segmentCard td:last-child{min-width:240px}
+
+#tableWrap thead th > span, #tableWrap thead th > strong, #tableWrap thead th > small{display:block;margin-bottom:8px}input.isoDate{font-variant-numeric:tabular-nums}input.isoDate:invalid{border-color:#b74d30}

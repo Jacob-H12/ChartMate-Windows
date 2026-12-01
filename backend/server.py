@@ -3,6 +3,7 @@
 from extraction import FIELDS, ALERTS
 from native_subprocess import run_native
 from local_llm import extract_local, MODEL as LLM_MODEL
+from segmentation import split_transcript, extract_segment
 import json, os, secrets, shutil, subprocess, tempfile, threading, time, wave
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -81,7 +82,7 @@ class Handler(BaseHTTPRequestHandler):
         origin=self.headers.get('Origin')
         if not self.allowed() or (origin and origin not in (f'http://127.0.0.1:{PORT}',f'http://localhost:{PORT}')) or not secrets.compare_digest(self.headers.get('X-ChartMate-Token',''),TOKEN):
             return self.reply(403,{'error':'Unauthorized request. Refresh the local page.'})
-        if self.path=='/api/extract':
+        if self.path in ('/api/extract','/api/segment','/api/extract-segment'):
             try:
                 length=int(self.headers.get('Content-Length','0'))
                 if not 0<length<=200000: return self.reply(413,{'error':'Text must be under 200 KB.'})
@@ -90,7 +91,11 @@ class Handler(BaseHTTPRequestHandler):
                 text=body.get('text','')
                 if not isinstance(text,str) or not text.strip():raise ValueError('Enter a transcript first.')
                 if not LOCK.acquire(blocking=False):return self.reply(409,{'error':'A model is already processing. Wait for transcription/extraction to finish.'})
-                try:return self.reply(200,extract_local(text))
+                try:
+                    if self.path=='/api/segment':result=split_transcript(text)
+                    elif self.path=='/api/extract-segment':result=extract_segment(body)
+                    else:result=extract_local(text)
+                    return self.reply(200,result)
                 finally:LOCK.release()
             except ValueError as e:return self.reply(400,{'error':str(e)})
             except RuntimeError as e:return self.reply(503,{'error':str(e)})

@@ -63,6 +63,14 @@ def main():
    if not line:raise RuntimeError('Frozen Python exited before readiness.')
    serverport=json.loads(line)['port'];url=f'http://127.0.0.1:{serverport}/api/status'
    assert get(url,{'X-ChartMate-Desktop':token})['token']==token
+   # Exercise the new segmentation module inside the frozen app, without model downloads.
+   transcript='For the assessment at 8 30 a.m. Pulse 82. BP 116/72. At 11 AM pulse 81.'
+   request=urllib.request.Request(f'http://127.0.0.1:{serverport}/api/segment',
+       data=json.dumps({'text':transcript}).encode(),
+       headers={'Content-Type':'application/json','X-ChartMate-Desktop':token,'X-ChartMate-Token':token})
+   with opener.open(request,timeout=10) as response: segmented=json.load(response)
+   assert [s['time'] for s in segmented['segments']]==['08:30','11:00']
+   assert '116/72' in segmented['segments'][0]['text']
    try:get(url)
    except urllib.error.HTTPError as e:assert e.code==403
    else:raise AssertionError('Unauthenticated desktop request was accepted.')

@@ -75,7 +75,7 @@ def main():
  notices={
   'whisper-MIT.txt':'https://raw.githubusercontent.com/ggml-org/whisper.cpp/v1.7.6/LICENSE',
   'ollama-MIT.txt':'https://raw.githubusercontent.com/ollama/ollama/v0.40.16/LICENSE',
-  'Qwen3-Apache-2.0.txt':'https://huggingface.co/Qwen/Qwen3-4B/raw/main/LICENSE'
+  'Qwen3-Apache-2.0.txt':'https://huggingface.co/Qwen/Qwen3-8B/raw/main/LICENSE'
  }
  for name,url in notices.items():download(url,RUNTIME/'licenses'/name)
  shutil.copy2(CACHE/'windows-native-lock.json',RUNTIME/'licenses/windows-native-lock.json')
